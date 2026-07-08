@@ -40,9 +40,9 @@ if submit:
     }
     
     try:
-        # 2. Send the data to the backend API
+        # 2. Send the data to the live backend API on Render
         with st.spinner("Analyzing profile..."):
-            response = requests.post("http://127.0.0.1:8000/predict", json=payload)
+            response = requests.post("https://admission-predictor-hj4s.onrender.com/predict", json=payload)
             response.raise_for_status()
             
             # 3. Process the results
