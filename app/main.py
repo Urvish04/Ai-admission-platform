@@ -11,6 +11,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# --- NEW: The Front Door ---
+@app.get("/")
+def read_root():
+    return {
+        "message": "Welcome to the AI Admission Predictor API! The server is running perfectly.",
+        "action": "Go to /docs to view the interactive dashboard."
+    }
+
 # --- 2. Load the Brain ---
 # We load the model exactly once when the server boots up, holding it in memory for speed.
 MODEL_PATH = os.path.join(os.path.dirname(__file__), '../models/admission_model.pkl')
